@@ -8,12 +8,15 @@
 A multi-category online electronics and appliances store operates with a limited retention budget. Which user segments generate the most revenue, and at which funnel stage (`view` → `cart` → `purchase`) and within which product categories are we losing the most valuable users?
 
 **Primary Goal:**
-Recommend **one specific user segment to target** and **one funnel stage to optimize**, with an estimated recoverable revenue figure based on stated assumptions, to guide retention spending.
+Target At Risk + Cannot Lose Them first and fix the cart stage with abandonment reminders, with an estimated recoverable revenue based on stated assumptions.
 
 ## Core Project Hypothesis
 
 **Hypothesis:** At Risk and Cannot Lose Them buyers are a higher-value, more efficient retention target per contact than Hibernating buyers. Hibernating is the largest segment, but it may partly reflect the one-month data window.
-
+**What would have overturned it:**
+- Hibernating shows similar or higher recoverable revenue per contact.
+- At Risk buyers show little recent browsing.
+- Their funnel drop-off is no worse than other segments.
 **Status:** Tested. Verdict: **partly supported**. Full evidence: [`docs/hypothesis_verdict.md`](docs/hypothesis_verdict.md).
 
 ### Hypothesis Verdict
@@ -25,7 +28,8 @@ Recommend **one specific user segment to target** and **one funnel stage to opti
 - **Funnel:** 3,020,723 viewers, 336,961 carted, 202,739 bought via the cart. 41.6% of buyers have no cart event, so the strict funnel shows 6.71% conversion while about 11.5% of viewers actually bought.
 - **Segments:** Hibernating is the largest segment (45% of buyers, 23.8% of revenue) but partly reflects the one-month window. Champions are 4% of buyers and 20.9% of revenue. 348 wholesale-like accounts bring 6.3% of revenue.
 - **Two recovery levers:** At Risk + Cannot Lose Them (12,863 buyers) are the best target per contact, and 134,320 cart abandoners hold about 2.2M at a 5% recovery rate.
-- **Final recommendation:** to be added after the dashboard.
+- **Final recommendation:** - Contact At Risk + Cannot Lose Them first (about 1.4 times more value per contact than Hibernating) and add a cart-abandonment reminder for the 134,320 users who carted and never bought (about 2.2M at a 5% recovery rate). Avoid a broad Hibernating campaign, and confirm real response rates with an A/B test. Details: [`docs/recommendation.md`](docs/recommendation.md).
+- **Next step:** - See ['docs/ab_test_design.md'](docs/ab_test_design.md).
 
 ## Dashboard
 
@@ -50,6 +54,7 @@ Files: [`powerbi/rfm_funnel_dashboard.pbix`](powerbi/rfm_funnel_dashboard.pbix) 
 - **Category data:** A large share of events has no category code. These are labelled `uncategorized` and form the largest group (about 1.5M viewers), so category-level findings cover only the rest of the store.
 - **Cart tracking:** 41.6% of buyers have no cart event, and apparel has no cart events at all. The data can't say why (a buy-now path, carts created before October, or tracking gaps), so both the strict funnel and the user-path breakdown are reported.
 - **Device and channel:** The dataset has no device or channel columns, so the funnel is split by product category instead.
+- **Recoverable revenue:** Response and recovery rates (2%, 5%, 10%) are assumptions, because the dataset has no contact or response data. Dashboard page 3 uses values copied from SQL outputs.
 
 ## Tools
 
@@ -58,12 +63,12 @@ PostgreSQL (SQL: CTEs, window functions) · Excel (pivot cross-check) · Power B
 ## Project Structure
 
 ```
-/docs       Messy-Middle log, data dictionary, hypothesis verdict
-/excel      Excel pivot cross-check workbook, segment reconciliation sheet and screenshots
-/powerbi    Dashboard (.pbix) and screenshots
-/sql        SQL scripts, run in order
+/docs       Messy-Middle log, data dictionary, hypothesis verdict, recommendation, A/b test design
+/excel      Excel pivot cross-check workbook, segment reconciliation sheet and screenshot
+/powerbi    Dashboard (.pbix), PDF export and screenshots
+/sql        SQL scripts, run in order (01 to 18)
 ```
-The raw dataset is not stored in this repo becuase of its size. Download it from the link (https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store?select=2019-Oct.csv)
+The raw dataset is not stored in this repo because of its size. Download it from the link (https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store?select=2019-Oct.csv)
 
 ## Messy-Middle Log
 
