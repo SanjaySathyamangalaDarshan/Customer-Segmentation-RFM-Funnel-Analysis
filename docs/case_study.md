@@ -27,7 +27,7 @@ An online electronics and appliances store has a limited retention budget. Which
 - **Before:** my first idea was a fixed cut-off, such as "more than 500 events".
 - **What I found:** events per user had a median of 4 and a 99.9th percentile of 368, with a maximum of 7,436.
 - **After:** I flagged users above 368 events who never added to the cart or bought, and excluded them without deleting any rows, so real heavy buyers stayed in.
-- **Visual** ![Bot Status](Bot_status.png)
+- **Visual:** ![Bot Status](Bot_status.png)
 
 ## What I recommended
 Contact At Risk + Cannot Lose Them first (about 1.4 times more value per contact than Hibernating at equal response rates, 21.05 vs 15.03 at 5%) and add a cart-abandonment reminder for the 134,320 abandoners (about 2.2M at a 5% recovery rate). Avoid a broad Hibernating campaign. **Hypothesis verdict: partly supported.**
