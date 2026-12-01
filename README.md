@@ -28,8 +28,9 @@ Target At Risk + Cannot Lose Them first and fix the cart stage with abandonment 
 - **Funnel:** 3,020,723 viewers, 336,961 carted, 202,739 bought via the cart. 41.6% of buyers have no cart event, so the strict funnel shows 6.71% conversion while about 11.5% of viewers actually bought.
 - **Segments:** Hibernating is the largest segment (45% of buyers, 23.8% of revenue) but partly reflects the one-month window. Champions are 4% of buyers and 20.9% of revenue. 348 wholesale-like accounts bring 6.3% of revenue.
 - **Two recovery levers:** At Risk + Cannot Lose Them (12,863 buyers) are the best target per contact, and 134,320 cart abandoners hold about 2.2M at a 5% recovery rate.
-- **Final recommendation:** - Contact At Risk + Cannot Lose Them first (about 1.4 times more value per contact than Hibernating) and add a cart-abandonment reminder for the 134,320 users who carted and never bought (about 2.2M at a 5% recovery rate). Avoid a broad Hibernating campaign, and confirm real response rates with an A/B test. Details: [`docs/recommendation.md`](docs/recommendation.md).
-- **Next step:** - See ['docs/ab_test_design.md'](docs/ab_test_design.md).
+- **Final recommendation:** Contact At Risk + Cannot Lose Them first (about 1.4 times more value per contact than Hibernating) and add a cart-abandonment reminder for the 134,320 users who carted and never bought (about 2.2M at a 5% recovery rate). Avoid a broad Hibernating campaign, and confirm real response rates with an A/B test. Details: [`docs/recommendation.md`](docs/recommendation.md).
+- **Next step:** See ['docs/ab_test_design.md'](docs/ab_test_design.md).
+- **Case study** ['docs/case_study.md'](docs/case_study.md)
 
 ## Dashboard
 
@@ -63,7 +64,7 @@ PostgreSQL (SQL: CTEs, window functions) · Excel (pivot cross-check) · Power B
 ## Project Structure
 
 ```
-/docs       Messy-Middle log, data dictionary, hypothesis verdict, recommendation, A/b test design
+/docs       Messy-Middle log, data dictionary, hypothesis verdict, recommendation, A/b test design, case study
 /excel      Excel pivot cross-check workbook, segment reconciliation sheet and screenshot
 /powerbi    Dashboard (.pbix), PDF export and screenshots
 /sql        SQL scripts, run in order (01 to 18)
